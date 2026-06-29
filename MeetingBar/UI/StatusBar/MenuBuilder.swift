@@ -401,83 +401,30 @@ struct MenuBuilder {
             }
         }
 
-        // MENU ITEM: Create meeting
-        let createEventItem = NSMenuItem(
-            title: "status_bar_section_join_create_meeting".loco(),
-            action: #selector(StatusBarItemController.createMeetingAction),
-            keyEquivalent: ""
-        )
-        createEventItem.target = target
-        createEventItem.setShortcut(for: .createMeetingShortcut)
-        items.append(createEventItem)
-
-        // MENU ITEM: Quick actions menu
-        let quickActionsItem = NSMenuItem(
-            title: "status_bar_quick_actions".loco(),
-            action: nil,
-            keyEquivalent: ""
-        )
-        quickActionsItem.isEnabled = true
-        let quickActionsSubmenu = NSMenu(title: "status_bar_quick_actions".loco())
-        quickActionsItem.submenu = quickActionsSubmenu
-        items.append(quickActionsItem)
-
-        // MENU ITEM: QUICK ACTIONS: Dismiss meeting
+        // MENU ITEM: Dismiss meeting
         if let nextEvent = nextEvent {
             let itemTitle =
                 nextEvent.startDate < now
                 ? "status_bar_menu_dismiss_curent_meeting".loco()
                 : "status_bar_menu_dismiss_next_meeting".loco()
 
-            let dismissMeetingItem = quickActionsSubmenu.addItem(
-                withTitle: itemTitle,
+            let dismissMeetingItem = NSMenuItem(
+                title: itemTitle,
                 action: #selector(StatusBarItemController.dismissNextMeetingAction),
                 keyEquivalent: ""
             )
             dismissMeetingItem.target = target
+            items.append(dismissMeetingItem)
         }
 
-        if !state.events.dismissedEvents.isEmpty {
-            let undiDismissMeetingsItem = quickActionsSubmenu.addItem(
-                withTitle: "status_bar_menu_remove_all_dismissals".loco(),
-                action: #selector(StatusBarItemController.undismissMeetingsActions),
-                keyEquivalent: ""
-            )
-            undiDismissMeetingsItem.target = target
-        }
-
-        // MENU ITEM: QUICK ACTIONS: Open link from clipboard
-        let openLinkFromClipboardItem = quickActionsSubmenu.addItem(
-            withTitle: "status_bar_section_join_from_clipboard".loco(),
-            action: #selector(StatusBarItemController.openLinkFromClipboardAction),
-            keyEquivalent: ""
-        )
-        openLinkFromClipboardItem.target = target
-        openLinkFromClipboardItem.setShortcut(for: .openClipboardShortcut)
-
-        // MENU ITEM: QUICK ACTIONS: Toggle meeting name visibility
-        if state.statusBar.eventTitleFormat == .show {
-            let title =
-                state.statusBar.hideMeetingTitle
-                ? "status_bar_show_meeting_names".loco()
-                : "status_bar_hide_meeting_names".loco()
-
-            let toggleMeetingTitleVisibilityItem = quickActionsSubmenu.addItem(
-                withTitle: title,
-                action: #selector(StatusBarItemController.toggleMeetingTitleVisibility),
-                keyEquivalent: ""
-            )
-            toggleMeetingTitleVisibilityItem.setShortcut(for: .toggleMeetingTitleVisibilityShortcut)
-            toggleMeetingTitleVisibilityItem.target = target
-        }
-
-        // MENU ITEM: QUICK ACTIONS: Refresh sources
-        let refrsehItem = quickActionsSubmenu.addItem(
-            withTitle: "status_bar_section_refresh_sources".loco(),
+        // MENU ITEM: Refresh sources
+        let refreshItem = NSMenuItem(
+            title: "status_bar_section_refresh_sources".loco(),
             action: #selector(StatusBarItemController.handleManualRefresh),
             keyEquivalent: ""
         )
-        refrsehItem.target = target
+        refreshItem.target = target
+        items.append(refreshItem)
 
         return items
     }
