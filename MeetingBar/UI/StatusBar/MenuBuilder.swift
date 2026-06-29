@@ -1031,6 +1031,7 @@ struct MenuBuilder {
 
         addEventTitle(to: menu, event: event)
         addEventStatus(to: menu, event: event)
+        addEventDismissAction(to: menu, event: event)
         addEventDuration(to: menu, event: event, time: time)
         addEventCalendar(to: menu, event: event)
         addEventLocation(to: menu, event: event)
@@ -1184,20 +1185,7 @@ struct MenuBuilder {
         return item
     }
 
-    private func addEventActions(to menu: NSMenu, event: MBEvent) {
-        if let alternateLinksItem = makeAlternateMeetingLinksMenu(for: event) {
-            menu.addItem(alternateLinksItem)
-        }
-
-        if event.meetingLink != nil {
-            addEventAction(
-                to: menu,
-                title: "status_bar_submenu_copy_meeting_link".loco(),
-                action: #selector(StatusBarItemController.copyEventMeetingLink),
-                representedObject: event
-            )
-        }
-
+    private func addEventDismissAction(to menu: NSMenu, event: MBEvent) {
         if isDismissed(event) {
             addEventAction(
                 to: menu,
@@ -1210,6 +1198,22 @@ struct MenuBuilder {
                 to: menu,
                 title: "status_bar_submenu_dismiss_meeting".loco(),
                 action: #selector(StatusBarItemController.dismissEvent),
+                representedObject: event
+            )
+        }
+        menu.addItem(NSMenuItem.separator())
+    }
+
+    private func addEventActions(to menu: NSMenu, event: MBEvent) {
+        if let alternateLinksItem = makeAlternateMeetingLinksMenu(for: event) {
+            menu.addItem(alternateLinksItem)
+        }
+
+        if event.meetingLink != nil {
+            addEventAction(
+                to: menu,
+                title: "status_bar_submenu_copy_meeting_link".loco(),
+                action: #selector(StatusBarItemController.copyEventMeetingLink),
                 representedObject: event
             )
         }
