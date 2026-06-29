@@ -350,7 +350,6 @@ final class StatusBarItemController {
     func dismissNextMeetingAction() {
         if let nextEvent = events.nextEvent() {
             dependencies.send(.dismissMeeting(eventID: nextEvent.id))
-            AppMessageCenter.shared.post(.meetingDismissed(title: nextEvent.title))
 
             updateTitle()
             updateMenu()
