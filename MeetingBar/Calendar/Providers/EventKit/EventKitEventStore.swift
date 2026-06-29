@@ -144,7 +144,7 @@ private func fetchEventsOffMain(knownCalendars: [MBCalendar], dateFrom: Date, da
         let event = MBEvent(
             id: rawEvent.calendarItemIdentifier,
             lastModifiedDate: rawEvent.lastModifiedDate,
-            title: rawEvent.title ?? "",
+            title: rawEvent.title,
             status: status,
             notes: rawEvent.notes,
             location: rawEvent.location,
